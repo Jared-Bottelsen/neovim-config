@@ -1,12 +1,13 @@
 # Neovim Configuration
 
-A modern, feature-rich Neovim configuration built with Lua, optimized for development in Lua, Go, JavaScript/TypeScript, HTML, and C.
+A modern, feature-rich Neovim configuration built with Lua, optimized for development in Lua, JavaScript/TypeScript, Svelte, HTML, CSS, and C.
 
 ## 🚀 Features
 
 - **Plugin Manager**: [lazy.nvim](https://github.com/folke/lazy.nvim) for fast plugin management
 - **LSP Support**: Native LSP with auto-completion and diagnostics
-- **Debugging**: Full DAP support for Go and JavaScript/TypeScript
+- **Emmet Support**: HTML/CSS abbreviation expansion in multiple file types
+- **Debugging**: Full DAP support for JavaScript/TypeScript
 - **Git Integration**: Inline git signs and operations
 - **Fuzzy Finding**: Telescope for files, text, and more
 - **Auto-formatting**: Format on save with language-specific formatters
@@ -55,9 +56,10 @@ A modern, feature-rich Neovim configuration built with Lua, optimized for develo
 - **Installed Language Servers**:
   - `lua_ls` - Lua
   - `ts_ls` - TypeScript/JavaScript
-  - `gopls` - Go
   - `html` - HTML
   - `clangd` - C/C++
+  - `svelte` - Svelte
+  - `emmet_ls` - Emmet (HTML/CSS abbreviations)
 - **Keybindings**:
   - `gd` - Go to definition
   - `dia` - Open diagnostic float
@@ -77,7 +79,7 @@ A modern, feature-rich Neovim configuration built with Lua, optimized for develo
 #### 🎨 **Treesitter** - Syntax Highlighting
 - **Plugin**: [nvim-treesitter](https://github.com/nvim-treesitter/nvim-treesitter)
 - **Description**: Advanced syntax highlighting and code understanding
-- **Supported Languages**: Lua, Go, JavaScript, TypeScript, TSX, HTML, JSON, Markdown, C
+- **Supported Languages**: Lua, Go, JavaScript, TypeScript, TSX, HTML, JSON, Markdown, C, Svelte
 - **Commands**: `:TSInstall <language>`, `:TSUpdate`, `:TSUninstall <language>`
 
 #### 🐛 **nvim-dap** - Debugging
@@ -97,6 +99,20 @@ A modern, feature-rich Neovim configuration built with Lua, optimized for develo
   - `<leader>dX` - Terminate debug session
 - **Configurations**: Attach to Node process, Launch Chrome, Launch Node file, Launch compiled TS app
 
+#### ✨ **Emmet** - HTML/CSS Abbreviations
+- **Plugin**: emmet-ls (Language Server)
+- **Description**: Expand abbreviations into HTML/CSS code through auto-completion
+- **Supported File Types**: HTML, CSS, SCSS, JavaScript/JSX, TypeScript/TSX, Svelte, Vue
+- **Usage**: Type abbreviations and select from completion menu (integrates with nvim-cmp)
+- **Examples**:
+  - `div.container` → `<div class="container"></div>`
+  - `ul>li*3` → Creates unordered list with 3 items
+  - `div#header>nav>ul>li*4>a` → Complex nested structure
+  - `!` → Full HTML5 boilerplate
+  - `m10` → `margin: 10px;` (CSS)
+- **Trigger**: Appears automatically in completion menu, or press `<C-Space>` to trigger
+- **Confirm**: Press `<CR>` to expand abbreviation
+
 ### Code Quality
 
 #### ✨ **Conform** - Code Formatting
@@ -105,6 +121,7 @@ A modern, feature-rich Neovim configuration built with Lua, optimized for develo
 - **Formatters**:
   - Lua: `stylua`
   - JavaScript/TypeScript/React: `prettierd`, `prettier`
+  - Svelte: `prettierd`, `prettier`
   - C: `clang-format`
 - **Behavior**: Auto-format on save (500ms timeout)
 - **Command**: `:lua require("conform").format()`
@@ -272,24 +289,27 @@ A modern, feature-rich Neovim configuration built with Lua, optimized for develo
 
 ### Supported Languages
 - **Lua**: LSP (lua_ls), Formatter (stylua), Tab width: 4
-- **Go**: LSP (gopls), Debugger (delve), Tab width: 8
 - **JavaScript/TypeScript**: LSP (ts_ls), Debugger (js-debug-adapter), Formatter (prettier), Tab width: 2
-- **HTML**: LSP (html)
+- **Svelte**: LSP (svelte), Formatter (prettier), Tab width: 2
+- **HTML**: LSP (html), Emmet support
+- **CSS/SCSS**: Emmet support
 - **C/C++**: LSP (clangd), Formatter (clang-format)
+- **Emmet**: Works in HTML, CSS, JS/TS/React, Svelte, Vue
 
 ### LSP Configurations
 Custom LSP configurations are stored in the `lsp/` directory:
 - `lsp/lua_ls.lua` - Lua language server config
-- `lsp/gopls.lua` - Go language server with go.mod/go.work support
 - `lsp/ts_ls.lua` - TypeScript/JavaScript with custom handlers
+- `lsp/svelte.lua` - Svelte language server config
 - `lsp/html.lua` - HTML language server
 - `lsp/clangd.lua` - C/C++ language server
+- `lsp/emmet_ls.lua` - Emmet abbreviation expansion
 
 ### Filetype-Specific Settings
 Located in `after/ftplugin/`:
 - `lua.lua` - Lua-specific tab settings (4 spaces)
-- `go.lua` - Go-specific tab settings (8 spaces, Go standard)
 - `javascript.lua` - JavaScript-specific tab settings (2 spaces)
+- `svelte.lua` - Svelte-specific tab settings (2 spaces)
 - `c.lua` - C-specific settings
 
 ---
@@ -301,15 +321,15 @@ Located in `after/ftplugin/`:
 ├── init.lua                          # Entry point, loads config
 ├── lazy-lock.json                    # Plugin versions lock file
 ├── lazyvim.json                      # LazyVim configuration
-├── README.md                         # This file
-├── CONFIGURATION_GUIDE.md            # Detailed documentation
-├── KEYBINDINGS_CHEATSHEET.md         # Quick reference
+├── README.md                         # This file (comprehensive guide)
+├── KEYBINDINGS_CHEATSHEET.md         # Quick keybindings reference
 │
 ├── lsp/                              # LSP server configurations
 │   ├── clangd.lua                    # C/C++ LSP config
-│   ├── gopls.lua                     # Go LSP config
+│   ├── emmet_ls.lua                  # Emmet LSP config
 │   ├── html.lua                      # HTML LSP config
 │   ├── lua_ls.lua                    # Lua LSP config
+│   ├── svelte.lua                    # Svelte LSP config
 │   └── ts_ls.lua                     # TypeScript/JavaScript LSP config
 │
 ├── lua/
@@ -346,9 +366,9 @@ Located in `after/ftplugin/`:
 └── after/
     └── ftplugin/                     # Filetype-specific settings
         ├── c.lua                     # C settings
-        ├── go.lua                    # Go settings
         ├── javascript.lua            # JavaScript settings
-        └── lua.lua                   # Lua settings
+        ├── lua.lua                   # Lua settings
+        └── svelte.lua                # Svelte settings
 ```
 
 ---
@@ -378,13 +398,13 @@ Located in `after/ftplugin/`:
 Installed automatically via Mason when needed:
 - `lua-language-server` (Lua)
 - `typescript-language-server` (JS/TS)
-- `gopls` (Go)
+- `svelte-language-server` (Svelte)
 - `html-lsp` (HTML)
 - `clangd` (C/C++)
+- `emmet-ls` (Emmet abbreviations)
 - `stylua` (Lua formatter)
-- `prettierd` / `prettier` (JS/TS formatter)
+- `prettierd` / `prettier` (JS/TS/Svelte formatter)
 - `clang-format` (C formatter)
-- `delve` (Go debugger)
 - `js-debug-adapter` (JS/TS debugger)
 
 ---
@@ -458,6 +478,12 @@ Press `i` to install packages, or they'll be auto-installed when you open releva
 1. `:Telescope colorscheme` - Preview all themes
 2. Arrow keys to browse, Enter to select
 3. Edit `lua/plugins/mellifulous.lua` to set permanent default
+
+**Emmet Workflow:**
+1. Type abbreviation: `div.container>h1+p`
+2. Wait for completion menu or press `<C-Space>`
+3. Select Emmet expansion from completion
+4. Press `<CR>` to expand into full HTML
 
 ### Common Commands
 
@@ -560,8 +586,7 @@ opt.shiftwidth = 4
 
 ## 📚 Additional Documentation
 
-- **CONFIGURATION_GUIDE.md** - Comprehensive guide with all commands and features
-- **KEYBINDINGS_CHEATSHEET.md** - Quick reference for all keybindings
+- **KEYBINDINGS_CHEATSHEET.md** - Quick reference cheatsheet for all keybindings (perfect for printing or keeping on a second monitor)
 
 ---
 
@@ -582,8 +607,7 @@ opt.shiftwidth = 4
 |---------|-------|
 | **Default Tab Width** | 2 spaces |
 | **Lua Tab Width** | 4 spaces |
-| **Go Tab Width** | 8 spaces |
-| **JavaScript Tab Width** | 2 spaces |
+| **JavaScript/Svelte Tab Width** | 2 spaces |
 | **Line Numbers** | Absolute + Relative |
 | **Sign Column** | Always visible |
 | **Mouse Support** | Enabled |
@@ -592,6 +616,7 @@ opt.shiftwidth = 4
 | **Scroll Offset** | 10 lines |
 | **Format on Save** | Enabled (500ms timeout) |
 | **Auto Pairs** | Enabled |
+| **Emmet Support** | Enabled (HTML, CSS, JS/TS, Svelte) |
 | **Color Support** | 24-bit true color |
 
 ---

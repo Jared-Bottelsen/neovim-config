@@ -32,4 +32,5 @@ vim.lsp.enable({
 	"ts_ls",
 	"clangd",
 	"svelte",
+	"emmet_ls",
 })

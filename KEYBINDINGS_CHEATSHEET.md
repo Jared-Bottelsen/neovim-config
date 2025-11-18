@@ -197,5 +197,5 @@
 
 ---
 
-*For detailed documentation, see CONFIGURATION_GUIDE.md*
+*For detailed documentation, see README.md*
 
