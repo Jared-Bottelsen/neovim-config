@@ -77,6 +77,25 @@
 | `<C-b>` | Scroll docs up |
 | `<C-f>` | Scroll docs down |
 
+## Emmet (HTML/CSS Abbreviations)
+
+**File Types:** HTML, CSS, SCSS, JavaScript/JSX, TypeScript/TSX, Svelte, Vue
+
+**Usage:** Type abbreviation → appears in completion menu → press `<CR>` to expand
+
+| Abbreviation | Expands To |
+|--------------|------------|
+| `div.container` | `<div class="container"></div>` |
+| `ul>li*3` | Unordered list with 3 items |
+| `div#header>nav>ul>li*4>a` | Complex nested structure |
+| `input[type="text"]` | Input with attributes |
+| `!` | Full HTML5 boilerplate |
+| `m10` | `margin: 10px;` (CSS) |
+| `p20` | `padding: 20px;` (CSS) |
+| `flex` | `display: flex;` (CSS) |
+
+**Trigger:** Type abbreviation, wait for completion menu, or press `<C-Space>`
+
 ## Debugging (DAP)
 
 | Key | Action |
@@ -194,6 +213,12 @@
 1. `:Gitsigns preview_hunk` - Preview changes
 2. `:Gitsigns stage_hunk` - Stage changes
 3. `:Gitsigns blame_line` - See who changed this
+
+### Emmet Expansion
+1. Type abbreviation: `div.hero>h1{Title}+p{Subtitle}`
+2. Wait for completion menu or press `<C-Space>`
+3. Select Emmet expansion from menu
+4. Press `<CR>` to expand into full HTML/CSS
 
 ---
 
