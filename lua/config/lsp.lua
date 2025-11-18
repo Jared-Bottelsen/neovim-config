@@ -31,4 +31,5 @@ vim.lsp.enable({
 	"html",
 	"ts_ls",
 	"clangd",
+	"svelte",
 })
